@@ -130,6 +130,7 @@ fi
 # Find the expected Server ID
 # We temporarily disable set -e here because mvn might fail if args are bad, and we want to capture that
 set +e
+# If this fails with `MAVEN_ARGS[@]: unbound variable` on OSX, use Homebrew (`brew install bash`) to update your very old bash
 SERVER_ID=$("${MVN}" help:evaluate -Dexpression=central.serverId -q -DforceStdout "${MAVEN_ARGS[@]}" | sed 's/^\[INFO\] \[stdout\] //')
 RET_CODE=$?
 set -e
